@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Duncan — Visual Analysis, Technical Design, GIS and Digital Skills Portfolio">
+<title>Duncan | Visual Analysis & Technical Design</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f4f2ed;--ink:#11110f;--muted:#68665f;--line:#d7d3ca;--lime:#d8ff3e;--dark:#151613}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}
+nav{height:76px;display:flex;justify-content:space-between;align-items:center;padding:0 7vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,242,237,.94);backdrop-filter:blur(12px);z-index:10}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}.logo span{color:#778900}nav div:last-child{display:flex;gap:28px;font-size:12px;font-weight:700}
+.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center;padding:90px 9vw}.eyebrow{font:11px "DM Mono",monospace;letter-spacing:1.5px;color:var(--muted);margin:0 0 18px}
+h1{font-size:clamp(50px,7vw,88px);line-height:.98;letter-spacing:-4px;margin:0;max-width:780px}h1 em{font-style:normal;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.lead{font-size:18px;color:var(--muted);max-width:650px;margin:28px 0}.buttons{display:flex;gap:12px}.btn{padding:13px 20px;border:1px solid var(--ink);font-size:13px;font-weight:800}.primary{background:var(--ink);color:white}
+.visual{background:var(--dark);min-height:410px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1deg)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}.grid i{border:1px solid #45483f;display:block}.grid i:nth-child(6){background:var(--lime);border-color:var(--lime)}.visual small{color:#fff;font:10px "DM Mono";border-top:1px solid #444;padding-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 7vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stats div{padding:25px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats b{display:block;font-size:21px}.stats span{font-size:12px;color:var(--muted)}
+section{padding:110px 9vw}.heading{max-width:760px;margin-bottom:45px}.heading h2{font-size:clamp(36px,5vw,60px);line-height:1.03;letter-spacing:-2.5px;margin:0 0 12px}.heading p:last-child{color:var(--muted)}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{border:1px solid var(--line);background:#eeece6}.card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.15fr .85fr}.art{min-height:320px;position:relative;overflow:hidden}.copy{padding:32px}.tag{font:10px "DM Mono";letter-spacing:1.2px;color:var(--muted)}h3{font-size:25px;line-height:1.1;letter-spacing:-1px;margin:11px 0}.copy p,.copy li{font-size:14px;color:var(--muted)}.copy ul{padding-left:18px}
+.map{background:#d8dac9}.road{position:absolute;height:18px;background:#56574f;border:3px solid #d8dac9;transform-origin:left}.r1{width:120%;left:-5%;top:53%;transform:rotate(-20deg)}.r2{width:90%;left:20%;top:25%;transform:rotate(31deg)}.r3{width:80%;left:10%;top:76%;transform:rotate(11deg)}.block{position:absolute;background:#b2b7a3;border:2px solid #686b62}.one{width:100px;height:70px;left:18%;top:23%}.two{width:125px;height:90px;right:12%;top:48%}.three{width:75px;height:110px;left:44%;bottom:8%}.label{position:absolute;background:#f4f2ed;padding:4px 7px;font:9px "DM Mono"}.a{left:8%;bottom:14%}.b{right:8%;top:13%}
+.drawing{background:#dedbd2;display:grid;place-items:center}.cube{width:140px;height:140px;border:3px solid #292925;transform:rotate(30deg) skewY(-8deg);position:relative}.cube:before{content:"";position:absolute;inset:0;border:3px solid #292925;transform:translate(35px,-35px)}.dim{position:absolute;font:10px "DM Mono";background:#dedbd2}.d1{left:20%;bottom:18%}.d2{right:18%;top:20%}
+.eval{background:#20211e}.eye{width:145px;height:85px;border:3px solid var(--lime);border-radius:80% 10%;transform:rotate(45deg);position:absolute;left:calc(50% - 72px);top:calc(50% - 42px)}.eye:after{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:var(--lime);left:52px;top:23px}.mark{position:absolute;background:#f4f2ed;width:35px;height:35px;display:grid;place-items:center;font-weight:800}.m1{left:15%;top:18%}.m2{right:15%;top:30%;background:#ff795f}.m3{right:20%;bottom:18%}
+.code{background:#161714;padding:55px 40px}.line{height:9px;background:#55584e;margin:20px 0}.w1{width:90%}.w2{width:65%}.w3{width:78%}.w4{width:45%}.w5{width:72%}
+.dark{background:var(--dark);color:white}.dark .eyebrow{color:#aaa}.process{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #40423b}.step{padding:28px 22px;border-right:1px solid #40423b}.step:last-child{border:0}.step span{font:10px "DM Mono";color:var(--lime)}.step h3{margin-top:18px}.step p{font-size:13px;color:#aaa}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:10vw}.about p{color:var(--muted);max-width:620px}.contact{background:var(--lime)}.contact h2{font-size:clamp(55px,8vw,100px);letter-spacing:-5px;line-height:.9;margin:0 0 20px}.email{font-weight:800;border-bottom:2px solid var(--ink)}
+footer{background:#11110f;color:#aaa;padding:25px 7vw;display:flex;justify-content:space-between;font:10px "DM Mono"}
+@media(max-width:850px){nav{padding:0 5vw}nav div:last-child{gap:12px;font-size:10px}.hero{grid-template-columns:1fr;padding:70px 7vw}.stats{grid-template-columns:1fr 1fr;margin:0}.card:first-child{grid-template-columns:1fr}.work{grid-template-columns:1fr}section{padding:85px 7vw}.process{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:25px}}
+@media(max-width:520px){h1{letter-spacing:-2.5px}.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}.process{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid #40423b}.contact h2{letter-spacing:-3px}footer{display:block}footer div{margin:5px 0}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">Duncan<span>.</span></a>
+  <div><a href="#work">WORK</a><a href="#approach">APPROACH</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <p class="eyebrow">VISUAL ANALYSIS · TECHNICAL DESIGN · GIS</p>
+    <h1>Turning visual information into <em>clear decisions.</em></h1>
+    <p class="lead">I combine visual attention to detail with technical and spatial thinking across mapping, technical drawing, image evaluation and digital tools.</p>
+    <div class="buttons"><a class="btn primary" href="#work">View my work</a><a class="btn" href="#contact">Contact</a></div>
+  </div>
+  <div class="visual"><div class="grid">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div><small>OBSERVE · COMPARE · EVALUATE · EXPLAIN</small></div>
+</section>
+
+<div class="stats">
+  <div><b>GIS</b><span>Spatial & visual reasoning</span></div>
+  <div><b>CAD</b><span>Technical drawing mindset</span></div>
+  <div><b>AI</b><span>Image & detail evaluation</span></div>
+  <div><b>CODE</b><span>Python · Java · digital tools</span></div>
+</div>
+
+<section id="work">
+  <div class="heading"><p class="eyebrow">SELECTED WORK</p><h2>Projects that show how I see detail.</h2><p>A selection of genuine skill areas presented through practical work and technical thinking.</p></div>
+  <div class="work">
+    <article class="card">
+      <div class="art map">
+        <div class="road r1"></div><div class="road r2"></div><div class="road r3"></div>
+        <div class="block one"></div><div class="block two"></div><div class="block three"></div>
+        <span class="label a">ROAD NETWORK</span><span class="label b">BUILDINGS</span>
+      </div>
+      <div class="copy"><span class="tag">GIS / MAPPING</span><h3>Map reconstruction & visual interpretation</h3><p>Tracing and organizing mapped features requires careful interpretation of geometry, boundaries, line types and spatial relationships.</p><ul><li>Feature identification and tracing</li><li>Layer organization and cartographic clarity</li><li>Attention to geometry and consistency</li></ul></div>
+    </article>
+
+    <article class="card"><div class="art drawing"><div class="cube"></div><span class="dim d1">120</span><span class="dim d2">80</span></div><div class="copy"><span class="tag">TECHNICAL DRAWING</span><h3>Engineering drawing & 3D form</h3><p>Technical drawing has trained me to inspect proportion, alignment, perspective, dimensions and relationships between visible elements.</p></div></article>
+
+    <article class="card"><div class="art eval"><div class="eye"></div><span class="mark m1">✓</span><span class="mark m2">!</span><span class="mark m3">✓</span></div><div class="copy"><span class="tag">VISUAL EVALUATION</span><h3>Image quality & consistency review</h3><p>I use a structured approach to check whether visual elements are coherent, correctly formed and consistent with the intended scene or design.</p><ul><li>Geometry and perspective checks</li><li>Text, edges and object consistency</li><li>Clear evidence-based evaluation</li></ul></div></article>
+
+    <article class="card"><div class="art code"><div class="line w1"></div><div class="line w2"></div><div class="line w3"></div><div class="line w4"></div><div class="line w5"></div></div><div class="copy"><span class="tag">DIGITAL TOOLS</span><h3>Coding for practical workflows</h3><p>I am developing Python and Java skills and use digital tools to approach structured, analytical and repetitive tasks systematically.</p></div></article>
+  </div>
+</section>
+
+<section id="approach" class="dark">
+  <div class="heading"><p class="eyebrow">MY APPROACH</p><h2>How I evaluate a visual.</h2></div>
+  <div class="process">
+    <div class="step"><span>01</span><h3>Observe</h3><p>Inspect the whole composition before judging individual details.</p></div>
+    <div class="step"><span>02</span><h3>Break down</h3><p>Check geometry, edges, typography, lighting, perspective and relationships.</p></div>
+    <div class="step"><span>03</span><h3>Compare</h3><p>Look for inconsistencies against the intended visual context or reference.</p></div>
+    <div class="step"><span>04</span><h3>Explain</h3><p>State the finding clearly and support it with observable evidence.</p></div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div><p class="eyebrow">ABOUT</p><h2>A technical mindset applied to visual work.</h2></div>
+  <div><p>I am Duncan, a university student developing skills across geospatial work, technical drawing, digital tools and programming. My technical background has made accuracy, spatial relationships and careful inspection central to how I work.</p><p>I am interested in projects where visual judgment, consistency and attention to detail matter. I approach evaluation methodically: inspect, compare, identify, document and communicate.</p></div>
+</section>
+
+<section id="contact" class="contact">
+  <p class="eyebrow">CONTACT</p><h2>Let's connect.</h2>
+  <p>Available for visual evaluation, data annotation and technical digital projects.</p>
+  <a class="email" href="mailto:murimidancan562@gmail.com">murimidancan562@gmail.com</a>
+</section>
+</main>
+
+<footer><div>© 2026 Duncan</div><div>Visual Analysis · Technical Design · GIS</div></footer>
+</body>
+</html>
